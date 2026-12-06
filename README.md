@@ -42,9 +42,9 @@ Seluruh pengerjaan ada dalam satu notebook: [`UTS_DATA_SAINS_PLANE.ipynb`](UTS_D
 
 ## Alur Pengerjaan
 
-1. **Data Understanding:** memuat data, struktur 21 kolom, tipe data, missing values, dan status penerbangan.
+1. **Data Understanding:** memuat data, struktur 21 kolom, jenis data (9 numerik kontinu, 6 numerik diskrit, 6 kategorikal), dan status penerbangan.
 2. **Data Quality Assessment:** rentang nilai, kategori, validitas tanggal, format waktu HHMM, dan konsistensi durasi.
-3. **Data Cleaning:** analisis missing values berdasarkan status penerbangan, deteksi outlier dengan IQR, konsistensi, validitas, duplikasi, dan keputusan imputasi.
+3. **Data Cleaning:** analisis missing values berdasarkan status penerbangan (jumlah sel vs jumlah baris), deteksi outlier dengan IQR, konsistensi, validitas, duplikasi, dan keputusan imputasi.
 4. **Data Analysis:** volume dan keterlambatan berdasarkan maskapai, bulan, hari, rute, dan bandara asal.
 5. **EDA dan Korelasi:**
    - **Q1:** distribusi keterlambatan.
@@ -61,13 +61,14 @@ Seluruh pengerjaan ada dalam satu notebook: [`UTS_DATA_SAINS_PLANE.ipynb`](UTS_D
 
 | Analisis | Hasil Utama |
 |---|---|
-| Kualitas data | 227.496 baris dan 21 kolom tanpa duplikasi. Missing values hanya ada pada penerbangan yang dibatalkan atau dialihkan, sehingga dipertahankan tanpa imputasi. |
+| Struktur data | 21 kolom: 9 numerik kontinu, 6 numerik diskrit, dan 6 kategorikal. |
+| Kualitas data | 227.496 baris tanpa duplikasi. Missing values hanya ada pada **3.622 penerbangan (1,59%)** yang dibatalkan atau dialihkan, dengan **0 nilai yang diimputasi** karena nilainya memang tidak pernah ada. Penerbangan normal sudah lengkap. `CancellationCode` yang kosong pada penerbangan tidak batal diberi label "Tidak Batal" karena bukan data yang hilang. |
 | EDA Q1 | Distribusi keterlambatan miring ke kanan. Rata-rata keterlambatan keberangkatan 9,44 menit dan kedatangan 7,09 menit. |
 | EDA Q2 | Keterlambatan keberangkatan dan kedatangan berkorelasi sangat kuat (Pearson 0,93). |
 | EDA Q3 | Jarak dan durasi penerbangan berkorelasi sangat kuat (Pearson 0,98). |
 | Klasifikasi | Model terbaik **Random Forest**: ROC-AUC 0,67 dan Recall 62%, hanya dari informasi jadwal sebelum berangkat. |
 | Prediksi | Model terbaik **Linear Regression**: R² 0,93 dan MAE 5,9 menit, dengan RMSE 28% lebih baik daripada baseline. |
-| Pengelompokan | **K-Means (k = 3)** membagi 112 bandara tujuan menjadi rute tepat waktu, rute rawan terlambat, dan rute padat jarak dekat-menengah. |
+| Pengelompokan | **K-Means (k = 3)** dengan 5 fitur (volume, jarak, besar dan frekuensi keterlambatan, pembatalan) membagi 112 bandara tujuan menjadi rute tepat waktu, rute rawan terlambat, dan rute padat jarak dekat-menengah. |
 
 ## Cara Menjalankan
 
