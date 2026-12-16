@@ -67,7 +67,7 @@ Seluruh pengerjaan ada dalam satu notebook: [`UTS_DATA_SAINS_PLANE.ipynb`](UTS_D
 | EDA Q2 | Keterlambatan keberangkatan dan kedatangan berkorelasi sangat kuat (Pearson 0,93). |
 | EDA Q3 | Jarak dan durasi penerbangan berkorelasi sangat kuat (Pearson 0,98). |
 | Klasifikasi | Model terbaik **Random Forest**: ROC-AUC 0,67 dan Recall 62%, hanya dari informasi jadwal sebelum berangkat. |
-| Prediksi | Model terbaik **Linear Regression**: R² 0,93 dan MAE 5,9 menit, dengan RMSE 28% lebih baik daripada baseline. |
+| Prediksi | Model terbaik **Linear Regression**: R² 0,93 dan MAE 5,8 menit, dengan RMSE 30% lebih baik daripada baseline. |
 | Pengelompokan | **K-Means (k = 3)** dengan 5 fitur (volume, jarak, besar dan frekuensi keterlambatan, pembatalan) membagi 112 bandara tujuan menjadi rute tepat waktu, rute rawan terlambat, dan rute padat jarak dekat-menengah. |
 
 ## Cara Menjalankan
